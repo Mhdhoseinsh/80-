@@ -582,7 +582,10 @@ app.get(['/', '/index.html'], (req, res) => {
 
 app.use(express.static(PUBLIC_DIR, {
   index: false, dotfiles: 'ignore', etag: true, maxAge: '7d', fallthrough: true,
-  setHeaders: (res, p) => { if (/\.(woff2?|ttf)$/i.test(p)) res.setHeader('Cache-Control', 'public, max-age=2592000, immutable'); },
+  setHeaders: (res, p) => {
+    if (/\.(woff2?|ttf)$/i.test(p)) res.setHeader('Cache-Control', 'public, max-age=2592000, immutable');
+    else if (/(sw\.js|\.webmanifest)$/i.test(p)) res.setHeader('Cache-Control', 'no-cache');
+  },
 }));
 app.use((req, res) => res.status(404).type('text/plain').send('Not found'));
 app.use((err, req, res, next) => { log('error', 'http error', err); if (!res.headersSent) res.status(500).type('text/plain').send('Server error'); });
