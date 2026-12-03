@@ -8,6 +8,12 @@
 <link rel="preload" href="/fonts/Vazirmatn-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2309151c'/%3E%3Ctext x='32' y='45' font-size='34' text-anchor='middle' fill='%23e8c15a' font-family='sans-serif' font-weight='700'%3E80%3C/text%3E%3C/svg%3E">
 <meta name="theme-color" content="#09151c">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="۸۰٪">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <style>
 /* فونت را روی خود سرور هم بگذار (public/fonts)، چون گوگل‌فونت در ایران گاهی باز نمی‌شود */
 @font-face{font-family:'VazirLocal';src:url('/fonts/Vazirmatn-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
@@ -1371,6 +1377,9 @@ setInterval(()=>{
  const e=$('#'+id);e.setAttribute('role','button');e.tabIndex=0;e.setAttribute('aria-label',e.title||id);
  e.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();e.click()}});
 });
+
+/* نصب‌پذیری (PWA) */
+if('serviceWorker' in navigator)addEventListener('load',()=>{navigator.serviceWorker.register('/sw.js').catch(()=>{})});
 </script>
 </body>
 </html>
